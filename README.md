@@ -27,11 +27,20 @@ Le chiffrement du navigateur exige `https` ou `localhost`. Pour essayer sur un t
 
 ## Mettre en ligne sur Cloudflare
 
-1. Créez un compte gratuit sur https://dash.cloudflare.com/sign-up.
-2. Dans le dossier du projet : `npm install`, puis `npx wrangler login`. Le navigateur s'ouvre ; autorisez l'accès.
-3. `npm run deploy`. La première fois, Cloudflare peut demander de choisir un sous-domaine `workers.dev`.
+Le dépôt GitHub est relié au Worker `moncap` de Cloudflare. Chaque pull request fusionnée dans `main` lance les tests, construit l'application et la publie. Les utilisateurs voient alors « Une nouvelle version est prête ».
 
-L'adresse s'affiche à la fin : `https://moncap.<votre-sous-domaine>.workers.dev`. Pour publier une nouvelle version, relancez `npm run deploy`. Les utilisateurs voient alors « Une nouvelle version est prête ».
+Réglages dans Cloudflare, sous **Workers & Pages** > **moncap** > **Settings** > **Builds** :
+
+| Réglage | Valeur |
+| --- | --- |
+| Branche de production | `main` |
+| Build command | `npm test && npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Enable Preview Builds | décoché |
+
+Avec `&&`, un test qui échoue empêche la publication. Avec un seul `&`, la publication continuerait.
+
+En secours, on peut publier depuis un ordinateur : `npm install`, `npx wrangler login`, puis `npm run deploy`. Partez toujours de la dernière version de `main`, sinon une version plus ancienne remplacera celle en ligne.
 
 **Choisissez l'adresse définitive avant d'inviter des utilisateurs.** Leurs données sont liées à l'adresse. Si elle change, ils doivent sauvegarder à l'ancienne adresse, puis restaurer à la nouvelle.
 
