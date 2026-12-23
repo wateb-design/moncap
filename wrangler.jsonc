@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Ce nom forme l'adresse : https://moncap.<votre-sous-domaine>.workers.dev
+  "name": "moncap",
+  "compatibility_date": "2026-12-19",
+  "workers_dev": true,
+  // Une seule adresse publique : les données de l'utilisateur sont liées à l'adresse.
+  "preview_urls": false,
+  // Fichiers statiques seulement, aucun code côté serveur.
+  "assets": { "directory": "./dist" }
+}
